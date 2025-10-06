@@ -1,32 +1,30 @@
 import pygame
 from game.game_engine import GameEngine
 
-# Initialize pygame/Start application
+# Initialize pygame and mixer
 pygame.init()
+pygame.mixer.init()
 
-# Screen dimensions
+# Screen setup
 WIDTH, HEIGHT = 800, 600
 SCREEN = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Ping Pong - Pygame Version")
 
-# Colors
-WHITE = (255, 255, 255)
-BLACK = (0, 0, 0)
-
-# Clock
 clock = pygame.time.Clock()
 FPS = 60
 
-# Game loop
+# Game Engine
 engine = GameEngine(WIDTH, HEIGHT)
 
 def main():
     running = True
     while running:
-        SCREEN.fill(BLACK)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+
+            # Handle replay menu input when game over
+            engine.handle_replay_choice(event)
 
         engine.handle_input()
         engine.update()
